@@ -1,6 +1,3 @@
-Без проблем, добавил функцию прыжка. Теперь скрипт работает в два потока: один отвечает за перемещение между точками, а второй заставляет персонажа подпрыгивать каждую секунду независимо от того, где он находится.
-
-Lua
 local player = game.Players.LocalPlayer
 local character = player.Character or player.CharacterAdded:Wait()
 local humanoid = character:WaitForChild("Humanoid")
