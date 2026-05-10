@@ -1,0 +1,43 @@
+Без проблем, добавил функцию прыжка. Теперь скрипт работает в два потока: один отвечает за перемещение между точками, а второй заставляет персонажа подпрыгивать каждую секунду независимо от того, где он находится.
+
+Lua
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+local rootPart = character:WaitForChild("HumanoidRootPart")
+
+-- Настройки
+local point1Name = "PointJob"
+local point2Name = "DeliveryZone"
+local teleportDelay = 5 -- Интервал между телепортами
+local jumpDelay = 1      -- Интервал между прыжками
+
+-- Поток для прыжков (работает параллельно)
+task.spawn(function()
+    while true do
+        if humanoid and humanoid.Parent then
+            humanoid.Jump = true
+        end
+        task.wait(jumpDelay)
+    end
+end)
+
+-- Основной цикл телепортации
+while true do
+    local p1 = game.Workspace:FindFirstChild(point1Name, true)
+    local p2 = game.Workspace:FindFirstChild(point2Name, true)
+
+    -- Летим в PointJob
+    if p1 then
+        rootPart.CFrame = p1.CFrame * CFrame.new(0, 3, 0)
+    end
+    
+    task.wait(teleportDelay)
+
+    -- Летим в DeliveryZone
+    if p2 then
+        rootPart.CFrame = p2.CFrame * CFrame.new(0, 3, 0)
+    end
+
+    task.wait(teleportDelay)
+end
